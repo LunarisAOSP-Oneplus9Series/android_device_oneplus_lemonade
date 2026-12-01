@@ -78,6 +78,17 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.bluetooth.leaudio_switcher.supported=true
 
+# userdebug/eng: full adb access by default. WITH_ADB_INSECURE has to be set before
+# vendor/lineage/config/common.mk is inherited; it puts ro.adb.secure=0 in system_ext, which
+# overrides the ro.adb.secure=1 Lunaris' gen_build_prop.py writes to system for every non-eng
+# build (so ro.adb.secure must not be set in the system partition here: duplicate sysprop).
+# init's SafetyNet spoof keeps it at 0 (sm8350-common patches/system_core_init_keep_adb_insecure.patch).
+ifneq ($(TARGET_BUILD_VARIANT),user)
+WITH_ADB_INSECURE := true
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.usb.config=adb
+endif
+
 # Inherit from the common OEM chipset makefile.
 $(call inherit-product, device/oneplus/sm8350-common/common.mk)
 
