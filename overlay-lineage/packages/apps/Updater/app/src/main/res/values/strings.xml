@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OTA updates for this device come from our own manifest -->
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/varakumar02/scripts/aox/OTA/Lunaris/GMS/lemonade.json</string>
+</resources>
