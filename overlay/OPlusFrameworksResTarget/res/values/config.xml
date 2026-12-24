@@ -16,10 +16,10 @@
          the screen brightness is recalculated. See the config_ambientThresholdLevels
          description for how the constraint value is chosen. -->
     <integer-array name="config_ambientBrighteningThresholds">
-        <item>2</item>
-        <item>5</item>
-        <item>10</item>
-        <item>30</item>
+        <item>50</item>
+        <item>50</item>
+        <item>50</item>
+        <item>100</item>
         <item>100</item>
         <item>400</item>
         <item>600</item>
@@ -33,8 +33,8 @@
          the screen brightness is recalculated. See the config_ambientThresholdLevels
          description for how the constraint value is chosen. -->
     <integer-array name="config_ambientDarkeningThresholds">
-        <item>800</item>
-        <item>800</item>
+        <item>150</item>
+        <item>150</item>
         <item>500</item>
         <item>500</item>
         <item>500</item>
